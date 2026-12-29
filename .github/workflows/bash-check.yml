@@ -19,3 +19,16 @@ jobs:
 
       - name: Check system monitoring script
         run: bash -n system_monitor.sh
+
+      - name: Install Apache
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apache2 curl
+
+      - name: Deploy HTML Application
+        run: |
+          sudo cp index.html /var/www/html/index.html
+          sudo systemctl start apache2
+
+      - name: Test Application Health
+        run: bash health_check.sh
