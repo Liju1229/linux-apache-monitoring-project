@@ -1,0 +1,27 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t apache-monitoring-app:1.0 .
+
+      - name: Save Docker image
+        run: docker save apache-monitoring-app:1.0 | gzip > apache-monitoring-app.tar.gz
+
+      - name: Upload Docker image artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: apache-monitoring-image
+          path: apache-monitoring-app.tar.gz
+          retention-days: 7
